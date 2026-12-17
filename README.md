@@ -2,6 +2,8 @@
 
 Standalone Unity 6.6 project (6000.6.8f1) using URP 17.6. The wake uses a compute shader and was tested on Windows with Direct3D 11. Open the project folder in Unity Hub, open `Assets/Cloudwake/Cloudwake.unity`, and enter Play mode.
 
+Made by [Arian Khatiban](https://x.com/ArianKhatiban) · [GameDevBox](https://www.youtube.com/channel/UCgXs2PTiL19Rv1qOn1SI7XQ)
+
 | Input | Effect |
 | --- | --- |
 | WASD or arrow keys | Steer the rowboat and take over from automatic rowing |

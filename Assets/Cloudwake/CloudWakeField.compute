@@ -1,0 +1,36 @@
+#pragma kernel UpdateField
+
+Texture2D<float2> _Previous;
+SamplerState sampler_linear_clamp;
+RWTexture2D<float2> _Next;
+float4 _FieldCenter;
+float4 _FieldMotion;
+float4 _Strokes[4];
+float4 _Brushes[4];
+
+float2 Brush(float2 worldXZ, float4 segment, float4 brush)
+{
+    float2 direction = segment.zw - segment.xy;
+    float along = saturate(dot(worldXZ - segment.xy, direction) / max(dot(direction, direction), 0.0001));
+    float distanceToStroke = length(worldXZ - segment.xy - along * direction) / max(brush.x, 0.001);
+    float channel = 1 - smoothstep(0.17, 1.35, distanceToStroke);
+    float bank = smoothstep(0.55, 1.14, distanceToStroke) * (1 - smoothstep(1.14, 1.72, distanceToStroke));
+    return float2(channel, bank * brush.z) * brush.y;
+}
+
+[numthreads(8, 8, 1)]
+void UpdateField(uint3 id : SV_DispatchThreadID)
+{
+    uint width, height;
+    _Next.GetDimensions(width, height);
+    if (id.x >= width || id.y >= height) return;
+
+    float2 uv = (float2(id.xy) + 0.5) / float2(width, height);
+    float2 previousUV = uv + _FieldMotion.xy;
+    float inside = step(0, min(previousUV.x, previousUV.y)) * step(max(previousUV.x, previousUV.y), 1);
+    float2 field = max(0, _Previous.SampleLevel(sampler_linear_clamp, previousUV, 0) * inside - _FieldMotion.zw);
+    float2 worldXZ = (uv - 0.5) * _FieldCenter.z + _FieldCenter.xy;
+    [unroll] for (int i = 0; i < 4; ++i)
+        field = max(field, Brush(worldXZ, _Strokes[i], _Brushes[i]));
+    _Next[id.xy] = field;
+}

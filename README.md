@@ -4,6 +4,8 @@ Standalone Unity 6.6 project (6000.6.8f1) using URP 17.6. The wake uses a comput
 
 Made by [Arian Khatiban](https://x.com/ArianKhatiban) · [GameDevBox](https://www.youtube.com/channel/UCgXs2PTiL19Rv1qOn1SI7XQ)
 
+[Wishlist Recursive Nightmare on Steam](https://store.steampowered.com/app/4987450/Recursive_Nightmare/?utm_source=github&utm_medium=readme&utm_campaign=cloudwake)
+
 | Input | Effect |
 | --- | --- |
 | WASD or arrow keys | Steer the rowboat and take over from automatic rowing |
